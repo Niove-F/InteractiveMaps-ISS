@@ -233,7 +233,7 @@ kbd{font:600 12px var(--mono);padding:4px 9px;border:1px solid rgba(255,255,255,
 .arts span{font:600 13px var(--sans);padding:7px 13px;border-radius:99px;border:1px solid var(--wine);color:var(--wine)}
 
 /* ---------- Plan ---------- */
-.plan{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px;height:300px;align-items:end}
+.plan{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:30px;height:300px;align-items:end}
 .sp{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
 .sp .col{border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,var(--wine-l),var(--wine));color:#fff;padding:14px 12px 12px;transform-origin:bottom;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .slide.active .sp .col{animation:grow .9s var(--ease) both;animation-delay:var(--d,0s)}
@@ -556,19 +556,19 @@ kbd{font:600 12px var(--mono);padding:4px 9px;border:1px solid rgba(255,255,255,
    ===================================================================== */
 const CONFIG={
   appName:'InteractiveMaps',
-  tagline:'Todos los cines del país en una sola cartelera, con un agente de IA que te ayuda a elegir.',
+  tagline:'La informacion de tus juegos favoritos, en un solo lugar.',
   team:'Equipo ISS Soluciones',
   sprintLabel:'Sprint Review Final',
   showSampleTag:false,                 // pon false para ocultar la nota "datos de ejemplo"
   demoUrl:'https://lirav-esan.github.io/map-front/#/login',                         // si pegas un enlace, el botón ▶ lo abre en otra pestaña
-  problem:'Los usuarios pierden tiempo comparando cadenas y a veces desisten; los cines pierden ventas de funciones poco visibles.',
-  goal:'Consolidar la cartelera de los cines del Perú en una sola experiencia, asistida por un agente de IA que recomienda y reserva.',
+  problem:'Jugadores pierden mucho tiempo buscando información. Existe mucha dispersion y no hay un solo lugar donde se pueda consultar.',
+  goal:'Consolidar la información de juegos en una sola experiencia, que sea visible en un formato de mapas interactivos faciles de entender.',
   members:{
-    po:['[Nombre PO]'],
-    sm:['[Nombre Scrum Master]'],
-    dev:['[Dev 1]','[Dev 2]','[Dev 3]','[Dev 4]']
+    po:['N. Fuentes'],
+    sm:['F. Lira'],
+    dev:['N. Fuentes', 'F. Lira']
   },
-  sprintDays:'2 semanas',
+  sprintDays:'1 semana',
   metrics:{
     velocity:16,
     commitments:[13,12,13,12,14,13,8],
@@ -576,14 +576,15 @@ const CONFIG={
     burndown:[9,7.8,5,4,3.2,1.7,0]
   },
   sprints:[ // meta del sprint, historias y puntos completados
-    {n:1,goal:'Descubrimiento y diseño',desc:'Product Goal, prototipos y arquitectura base',stories:5,pts:16,commit:20},
-    {n:2,goal:'Cartelera unificada',desc:'Integración de fuentes, búsqueda y filtros',stories:6,pts:20,commit:22},
-    {n:3,goal:'Cines cercanos',desc:'Mapa, geolocalización y detalle de cine',stories:7,pts:22,commit:24},
-    {n:4,goal:'Agente de IA v1',desc:'Conversación y recomendaciones por gusto, horario y precio',stories:7,pts:24,commit:24},
-    {n:5,goal:'Reserva y pago',desc:'Selección de asientos y pago con billetera digital',stories:7,pts:25,commit:26},
-    {n:6,goal:'Calidad y salida',desc:'Pruebas, CI/CD y observabilidad',stories:6,pts:26,commit:26}
+    {n:1,goal:'Desarrollo backend',desc:'Arquitectura base, APIs, user data, database',stories:2,pts:13,commit:13},
+    {n:2,goal:'Frontend',desc:'Página de inicio de sesion, seleccion de juegos, accesiblidad',stories:3,pts:12,commit:12},
+    {n:3,goal:'Componente Mapa',desc:'Componente Mapa reutilizable, primer juego',stories:3,pts:13,commit:13},
+    {n:4,goal:'Interaccion con mapa',desc:'Controles, buscadores, puntos de interés, detalles',stories:3,pts:12,commit:12},
+    {n:5,goal:'Pruebas y optimizacion',desc:'Simplificacion de llamadas API, pruebas de carga',stories:3,pts:14,commit:14},
+    {n:6,goal:'Expansion contenido',desc:'Implementacion de segundo juego, pruebas del componente mapa',stories:3,pts:13,commit:13},
+    {n:7,goal:'Despliegue final',desc:'Despliegue de la aplicación en producción, API en nube, front en github pages',stories:3,pts:8,commit:8}
   ],
-  backlogTotalPts:148,
+  backlogTotalPts: 93,
   dora:{
     freq:{v:'2',u:'despliegues / sprint'},
     lead:{v:'1–2',u:'días'},
