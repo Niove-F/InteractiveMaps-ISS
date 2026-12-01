@@ -2,28 +2,28 @@
 <title>Interactive Maps – ISS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap">
 <style>
-/* Layout: escenario fijo 1280x720 escalado al viewport; cada diapositiva es una escena animada. Azul de marca con blanco y neutros fríos; una sola señal azul cielo para lo "vivo" y la IA. El logo de ESAN University va sobre fondo blanco. */
+/* Layout: escenario fijo 1280x720 escalado al viewport; cada diapositiva es una escena animada. Paleta oscura con acentos morados y celestes. */
 :root{
-  --wine:#1A3FBF; --wine-d:#0B1F7A; --wine-dd:#030A3F; --wine-l:#2F6BFF;
-  --ink:#1B2433; --mute:#5C6779; --paper:#F7F9FC; --card:#ffffff; --line:#DDE5F0; --blush:#E8EFFA;
-  --ember:#38A8FF; --ok:#2f8f5b;
+  --wine:#786B9F; --wine-d:#B8ABD9; --wine-dd:#171824; --wine-l:#9C8DC2;
+  --ink:#E8E8F2; --mute:#A4A7BC; --paper:#171925; --card:#202233; --line:#36394F; --blush:#292B40;
+  --ember:#8DC8D8; --ok:#83B99A;
   --serif:'Source Serif 4','Times New Roman',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1);
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#01062A;color:var(--ink);font-family:var(--sans);overflow:hidden;
+body{margin:0;background:#0D0F18;color:var(--ink);font-family:var(--sans);overflow:hidden;
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
 #viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
 #stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;background:var(--paper);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.55)}
 .slide{position:absolute;inset:0;padding:64px 76px 60px;visibility:hidden;opacity:0;transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s .7s;transform:translateX(60px) scale(.985);background:var(--paper)}
 .slide.active{visibility:visible;opacity:1;transform:none;transition:opacity .55s var(--ease),transform .7s var(--ease),visibility 0s 0s;z-index:2}
 .slide.past{transform:translateX(-60px) scale(.985)}
-.slide.dark{background:radial-gradient(1200px 700px at 78% 40%,#2F5FE8 0%,var(--wine) 38%,var(--wine-d) 100%);color:#fff}
-.slide.dark.deep{background:radial-gradient(900px 600px at 50% 45%,#1B3FC4 0%,var(--wine-d) 55%,var(--wine-dd) 100%)}
+.slide.dark{background:radial-gradient(1200px 700px at 78% 40%,#39354F 0%,#282638 48%,#1B1C29 100%);color:#fff}
+.slide.dark.deep{background:radial-gradient(900px 600px at 50% 45%,#302C45 0%,#211F31 55%,var(--wine-dd) 100%)}
 
 /* animaciones de entrada: el estado base es visible */
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -409,6 +409,88 @@ kbd{font:600 12px var(--mono);padding:4px 9px;border:1px solid rgba(255,255,255,
   .slide.active .tabw{display:none}.slide.active .hub{opacity:1;transform:none}
   .slide{transition:opacity .2s}
 }
+
+/* Ajustes de superficies con colores definidos directamente en los componentes. */
+#stage .slide:not(.dark) .sheet,
+#stage .slide:not(.dark) .src span,
+#stage .slide:not(.dark) .rcard,
+#stage .slide:not(.dark) .composer,
+#stage .slide:not(.dark) .sum,
+#stage .slide:not(.dark) .toast,
+#stage .slide:not(.dark) .pain,
+#stage .slide:not(.dark) .tabw,
+#stage .slide:not(.dark) .goalbar .g2,
+#stage .slide:not(.dark) .role,
+#stage .slide:not(.dark) .tot,
+#stage .slide:not(.dark) .cc,
+#stage .slide:not(.dark) .dc,
+#stage .slide:not(.dark) .demo-step,
+#stage .slide:not(.dark) .vcard,
+#stage .slide:not(.dark) .playbtn,
+#stage .slide:not(.dark) .login-card,
+#stage .slide:not(.dark) .game-card,
+#stage .slide:not(.dark) .app-head,
+#stage .slide:not(.dark) .gamebar,
+#stage .slide:not(.dark) .map-tools,
+#stage .slide:not(.dark) .map-popup,
+#stage .slide:not(.dark) .profile-panel{
+  background-color:var(--card);
+  border-color:var(--line);
+}
+#stage .slide:not(.dark) .map{background:#222436}
+#stage .slide:not(.dark) .bub.a,
+#stage .slide:not(.dark) .favorite-game{background:#292B40}
+#stage .slide:not(.dark) .src span.ok{background:#26372F;border-color:#486856}
+#stage .slide:not(.dark) .chaos{background:linear-gradient(160deg,#292B40,var(--card))}
+#stage .slide:not(.dark) .seat{background:#41445A}
+#stage .slide:not(.dark) .seat.x{background:#34374B}
+#stage .slide:not(.dark) .sp.future .col{background:repeating-linear-gradient(135deg,#242638,#242638 8px,#2D2F44 8px,#2D2F44 16px);color:var(--wine-d);border-color:var(--wine)}
+#stage .slide:not(.dark) .tot.hi,
+#stage .slide:not(.dark) .demo-step.active,
+#stage .slide:not(.dark) .vcard.mid{background:var(--wine);border-color:var(--wine)}
+#stage .slide:not(.dark) .check{background:var(--card)}
+#stage .slide:not(.dark) .map-canvas{background:#27283A}
+#stage .slide:not(.dark) .map-canvas svg>rect,
+#stage .slide:not(.dark) .map-canvas svg>path,
+#stage .slide:not(.dark) .map-canvas svg>text{filter:hue-rotate(210deg) saturate(.55)}
+#stage .slide:not(.dark) .screen-app,
+#stage .slide:not(.dark) .product-screen{background:#171925;color:var(--ink)}
+#stage .slide:not(.dark) .login-ui{background:radial-gradient(circle at 17% 30%,#292B40 0,transparent 30%),#171925}
+#stage .slide:not(.dark) .app-search,
+#stage .slide:not(.dark) .map-tools .map-search,
+#stage .slide:not(.dark) .progress-track{background:#292B40}
+#stage .slide:not(.dark) .favorite-action{background:var(--card);border-color:var(--line);color:var(--mute)}
+#stage .slide:not(.dark) .favorite-action.saved{background:#343027;border-color:#62543A;color:#D2B67A}
+#stage .slide:not(.dark) .app-head b,
+#stage .slide:not(.dark) .gamebar b,
+#stage .slide:not(.dark) .map-tools b,
+#stage .slide:not(.dark) .map-popup b,
+#stage .slide:not(.dark) .profile-greet b,
+#stage .slide:not(.dark) .profile-panel h4,
+#stage .slide:not(.dark) .game-info b,
+#stage .slide:not(.dark) .catalog-title h3,
+#stage .slide:not(.dark) .login-card h4{color:var(--ink)}
+#stage .slide:not(.dark) .login-pitch .kicker,
+#stage .slide:not(.dark) .login-pitch h3{color:var(--wine-d)}
+#stage .slide:not(.dark) .login-pitch p,
+#stage .slide:not(.dark) .login-card label,
+#stage .slide:not(.dark) .login-card .field,
+#stage .slide:not(.dark) .app-head .app-search,
+#stage .slide:not(.dark) .map-tools .map-search,
+#stage .slide:not(.dark) .map-tools .filter,
+#stage .slide:not(.dark) .gamebar .back{color:var(--mute)}
+#stage .slide:not(.dark) .login-card .field{background:#292B40;border-color:var(--line)}
+#stage .slide:not(.dark) .game-info span,
+#stage .slide:not(.dark) .catalog-title span,
+#stage .slide:not(.dark) .map-popup p,
+#stage .slide:not(.dark) .profile-greet span,
+#stage .slide:not(.dark) .favorite-game small,
+#stage .slide:not(.dark) .progress-row>div:first-child{color:var(--mute)}
+#stage .slide:not(.dark) .ringwrap circle:first-child{stroke:var(--line)}
+#stage .slide:not(.dark) .ringwrap #arc{stroke:var(--ember)}
+#stage .nav:not(.dk) .dot{background:rgba(141,200,216,.3)}
+#stage .nav:not(.dk) .dot.on{background:var(--wine-l)}
+#stage .nav:not(.dk) .nbtn{background:rgba(32,34,51,.88);border-color:var(--line);color:var(--wine-d)}
 </style>
 
 <div id="viewport">
